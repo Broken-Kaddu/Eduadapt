@@ -1,0 +1,130 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile with roles and learning preferences",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "role": { "type": "string", "enum": ["student", "teacher", "admin"] },
+        "learningStyle": { "type": "string", "enum": ["visual", "auditory", "practical"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "Course": {
+      "title": "Course",
+      "description": "A collection of lessons",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "subject": { "type": "string" },
+        "level": { "type": "string" },
+        "createdBy": { "type": "string" }
+      }
+    },
+    "Lesson": {
+      "title": "Lesson",
+      "description": "Individual lesson content",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "courseId": { "type": "string" },
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "type": { "type": "string", "enum": ["text", "video", "interactive"] },
+        "difficulty": { "type": "integer" }
+      }
+    },
+    "Progress": {
+      "title": "Progress",
+      "description": "Student progress tracking",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "lessonId": { "type": "string" },
+        "courseId": { "type": "string" },
+        "status": { "type": "string", "enum": ["in-progress", "completed"] },
+        "score": { "type": "number" },
+        "timeSpent": { "type": "integer" },
+        "lastAccessed": { "type": "string", "format": "date-time" }
+      }
+    },
+    "Flashcard": {
+      "title": "Flashcard",
+      "description": "AI-generated flashcard for spaced repetition",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "topic": { "type": "string" },
+        "front": { "type": "string" },
+        "back": { "type": "string" },
+        "difficulty": { "type": "string", "enum": ["easy", "medium", "hard"] },
+        "memoryStrength": { "type": "integer" },
+        "nextReview": { "type": "string", "format": "date-time" }
+      }
+    },
+    "ActiveRecallAttempt": {
+      "title": "ActiveRecallAttempt",
+      "description": "Student response evaluation",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "topic": { "type": "string" },
+        "lessonId": { "type": "string" },
+        "question": { "type": "string" },
+        "answer": { "type": "string" },
+        "feedback": { "type": "string" },
+        "score": { "type": "number" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      }
+    },
+    "PDFDocument": {
+      "title": "PDFDocument",
+      "description": "Uploaded PDF learning context",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "fileName": { "type": "string" },
+        "summary": { "type": "string" },
+        "topics": { "type": "array", "items": { "type": "string" } },
+        "uploadedAt": { "type": "string", "format": "date-time" }
+      }
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User collection"
+    },
+    "/courses/{courseId}": {
+      "schema": "Course",
+      "description": "Courses collection"
+    },
+    "/courses/{courseId}/lessons/{lessonId}": {
+      "schema": "Lesson",
+      "description": "Lessons subcollection"
+    },
+    "/progress/{progressId}": {
+      "schema": "Progress",
+      "description": "User progress collection"
+    },
+    "/flashcards/{cardId}": {
+      "schema": "Flashcard",
+      "description": "Flashcards collection"
+    },
+    "/recall_attempts/{attemptId}": {
+      "schema": "ActiveRecallAttempt",
+      "description": "Active recall evaluation history"
+    },
+    "/pdfs/{pdfId}": {
+      "schema": "PDFDocument",
+      "description": "PDF metadata collection"
+    }
+  }
+}
